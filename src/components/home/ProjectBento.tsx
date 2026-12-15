@@ -87,7 +87,7 @@ export default function ProjectBento() {
         <Reveal key={p.slug} className={FEATURED_SPAN[i] ?? 'lg:col-span-2'}><FeaturedTile p={p}/></Reveal>
       ))}
       {compact.map((p, i) => (
-        <Reveal key={p.slug} className={COMPACT_SPAN[i] ?? 'lg:col-span-2'}><CompactTile p={p}/></Reveal>
+        <Reveal key={p.slug} className={compact.length % 3 === 0 ? 'lg:col-span-2' : (COMPACT_SPAN[i] ?? 'lg:col-span-2')}><CompactTile p={p}/></Reveal>
       ))}
     </ul>
   )

@@ -6,6 +6,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
  * and looks the page up here; a slug without a page renders the NotFound page.
  */
 export const caseStudyPages: Record<string, LazyExoticComponent<ComponentType>> = {
+  'chicago-311': lazy(() => import('./ProjectChicago311')),
   analytics: lazy(() => import('./ProjectAnalytics')),
   mna: lazy(() => import('./ProjectMNA')),
   bank: lazy(() => import('./ProjectBank')),
