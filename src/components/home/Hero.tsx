@@ -1,20 +1,21 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { projects } from '../../data/projects'
 
 const TITLE = 'Data Scientist & Analytics Professional'
 const LOCATION = 'Chicago, IL'
 
 /**
- * Proof points. Each is checked against the project READMEs: the test total is the sum of the
- * counts each README states (45 + 37 + 83 + 49 + 46 + 66 + 57 + 32), and the datasets are the
- * distinct public sources used (Online Retail II appears in two projects but counts once; the
- * ticket router's pretrained encoder is a model, not a dataset).
+ * Project count follows the displayed case studies. The documented test lower bound comes
+ * from the original eight READMEs (45 + 37 + 83 + 49 + 46 + 66 + 57 + 32); newer projects
+ * add coverage but their overlapping acceptance/regression counts are not summed here.
+ * Distinct public sources include the four original datasets plus Chicago 311 and Olist.
  */
 const PROOF: { value: string; label: string }[] = [
-  { value: '8', label: 'end-to-end projects' },
-  { value: '415', label: 'automated tests' },
-  { value: '4', label: 'public datasets' },
+  { value: String(projects.length), label: 'end-to-end projects' },
+  { value: '415+', label: 'automated tests' },
+  { value: '6', label: 'public datasets' },
 ]
 
 const CTA_BASE = 'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ' +
@@ -52,7 +53,7 @@ export default function Hero() {
           ))}
         </dl>
         <p className='mt-3 max-w-2xl text-xs leading-relaxed text-neutral-600 dark:text-neutral-400'>
-          Public data: UCI Bank Marketing, Online Retail II (in two projects), the S&amp;P 500 from FRED, and Bitext support tickets.
+          Public data: UCI Bank Marketing, Online Retail II (in two projects), the S&amp;P 500 from FRED, Bitext support tickets, Chicago 311, and Olist.
         </p>
       </motion.div>
     </section>
